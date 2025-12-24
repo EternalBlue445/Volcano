@@ -39,9 +39,9 @@ vector<wstring> GetAllDrives() {
         if (driveMask & (1 << i)) {
             wchar_t letter = L'A' + i;
             wstring drivePath = wstring(1, letter) + L":\\";
-            if (GetDriveTypeW(drivePath.c_str()) != DRIVE_REMOVABLE) {
-                drives.push_back(drivePath);
-            }
+            if (GetDriveTypeW(drivePath.c_str()) == DRIVE_REMOVABLE) {
+                //Skip
+            }else drives.push_back(drivePath);
         }
     }
     return drives;
